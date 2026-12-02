@@ -29,7 +29,6 @@
         .basic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; box-sizing: border-box; }
         .basic-item { display: flex; align-items: center; justify-content: space-between; background: var(--input-bg); border: 1px solid #3a3a3a; border-radius: 6px; padding: 8px 10px; margin: 0; width: 100%; min-width: 0; box-sizing: border-box; font-size: 12px; color: #eee; text-align: left; cursor: pointer; user-select: none; }
         .basic-item input { width: 16px; height: 16px; margin: 0; flex-shrink: 0; cursor: pointer; }
-        /* 6格平均分配寬度 */
         .acc-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; width: 100%; box-sizing: border-box; }
         .acc-grid input { height: 32px; font-size: 12px; }
         .range-box { background: #000; border: 1px solid #333; padding: 12px; border-radius: 8px; text-align: center; margin: 8px 0; }
@@ -87,7 +86,7 @@
             <div class="field"><label>迴響</label><div class="chk-field"><input type="checkbox" id="chk_echo" onchange="updateAll()"></div></div>
             <div class="field"><label>武器</label><input type="number" id="att_weapon" value="125" oninput="updateAll()"></div>
             <div class="field"><label>手套</label><input type="number" id="att_glove" value="12" oninput="updateAll()"></div>
-            <div class="field"><label>基本</label><div class="summary-btn" id="btn_basic" onclick="toggleDrawer('basic')">38</div></div>
+            <div class="field"><label>基本</label><div class="summary-btn" id="btn_basic" onclick="toggleDrawer('basic')">25</div></div>
             <div class="field"><label>裝備祝福</label><div class="summary-btn" id="btn_acc" onclick="toggleDrawer('acc')">8</div></div>
             <div class="field"><label>活動</label><input type="number" id="att_act" value="0" oninput="updateAll()"></div>
         </div>
@@ -101,8 +100,8 @@
             <div class="basic-grid">
                 <label class="basic-item"><span>弓矢 +2</span><input type="checkbox" id="chk_b_arrow" checked onchange="updateAll()"></label>
                 <label class="basic-item"><span>精通 +10</span><input type="checkbox" id="chk_b_mastery" checked onchange="updateAll()"></label>
-                <label class="basic-item"><span>念力 +26</span><input type="checkbox" id="chk_b_conc" checked onchange="updateAll()"></label>
-                <label class="basic-item"><span>激勵 +8</span><input type="checkbox" id="chk_b_inspire" onchange="updateAll()"></label>
+                <label class="basic-item"><span>念力 +5</span><input type="checkbox" id="chk_b_conc" checked onchange="updateAll()"></label>
+                <label class="basic-item"><span>激勵 +8</span><input type="checkbox" id="chk_b_inspire" checked onchange="updateAll()"></label>
                 <label class="basic-item"><span>雪花 +10</span><input type="checkbox" id="chk_b_snow" onchange="updateAll()"></label>
                 <label class="basic-item"><span>甜蜜 +20</span><input type="checkbox" id="chk_b_sweet" onchange="updateAll()"></label>
             </div>
@@ -282,7 +281,7 @@
         let sum = 0;
         if (document.getElementById('chk_b_arrow').checked) sum += 2;
         if (document.getElementById('chk_b_mastery').checked) sum += 10;
-        if (document.getElementById('chk_b_conc').checked) sum += 26;
+        if (document.getElementById('chk_b_conc').checked) sum += 5;
         if (document.getElementById('chk_b_inspire').checked) sum += 8;
         if (document.getElementById('chk_b_snow').checked) sum += 10;
         if (document.getElementById('chk_b_sweet').checked) sum += 20;
