@@ -11,7 +11,7 @@
         h3 { color: var(--accent); font-size: 16px; margin: 15px 0 8px 5px; }
         .card { background: var(--card-bg); padding: 12px; border-radius: 12px; margin-bottom: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
         .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
-        .grid-att { display: grid; grid-template-columns: 42px repeat(5, 1fr); gap: 5px; margin-bottom: 8px; align-items: center; }
+        .grid-att { display: grid; grid-template-columns: 38px repeat(5, minmax(0, 1fr)); gap: 4px; margin-bottom: 8px; align-items: center; }
         .field { display: flex; flex-direction: column; align-items: center; min-width: 0; }
         label { font-size: 10px; color: #aaa; margin-bottom: 3px; font-weight: bold; white-space: nowrap; text-align: center; width: 100%; }
         input, select { background: var(--input-bg); border: 1px solid #333; color: #fff; padding: 8px 2px; border-radius: 6px; font-size: 13px; width: 100%; box-sizing: border-box; outline: none; text-align: center; text-align-last: center; height: 35px; }
@@ -26,9 +26,11 @@
         .sub-drawer.open { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
         .drawer-title { font-size: 11px; color: var(--accent); font-weight: bold; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-        .basic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; box-sizing: border-box; }
-        .basic-item { display: flex; align-items: center; justify-content: space-between; background: var(--input-bg); border: 1px solid #3a3a3a; border-radius: 6px; padding: 8px 10px; margin: 0; width: 100%; min-width: 0; box-sizing: border-box; font-size: 12px; color: #eee; text-align: left; cursor: pointer; user-select: none; }
-        .basic-item input { width: 16px; height: 16px; margin: 0; flex-shrink: 0; cursor: pointer; }
+        /* 三欄平均分配寬度，精準計算內距避免手機端溢出 */
+        .basic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; box-sizing: border-box; }
+        .basic-item { display: flex; align-items: center; justify-content: space-between; background: var(--input-bg); border: 1px solid #3a3a3a; border-radius: 6px; padding: 7px 6px; margin: 0; width: 100%; min-width: 0; box-sizing: border-box; font-size: 11px; color: #eee; text-align: left; cursor: pointer; user-select: none; }
+        .basic-item span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 2px; }
+        .basic-item input { width: 15px; height: 15px; margin: 0; flex-shrink: 0; cursor: pointer; }
         .acc-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; width: 100%; box-sizing: border-box; }
         .acc-grid input { height: 32px; font-size: 12px; }
         .range-box { background: #000; border: 1px solid #333; padding: 12px; border-radius: 8px; text-align: center; margin: 8px 0; }
@@ -86,15 +88,15 @@
             <div class="field"><label>迴響</label><div class="chk-field"><input type="checkbox" id="chk_echo" onchange="updateAll()"></div></div>
             <div class="field"><label>武器</label><input type="number" id="att_weapon" value="125" oninput="updateAll()"></div>
             <div class="field"><label>手套</label><input type="number" id="att_glove" value="12" oninput="updateAll()"></div>
-            <div class="field"><label>基本</label><div class="summary-btn" id="btn_basic" onclick="toggleDrawer('basic')">25</div></div>
+            <div class="field"><label>基本&加攻</label><div class="summary-btn" id="btn_basic" onclick="toggleDrawer('basic')">45</div></div>
             <div class="field"><label>裝備祝福</label><div class="summary-btn" id="btn_acc" onclick="toggleDrawer('acc')">9</div></div>
             <div class="field"><label>活動</label><input type="number" id="att_act" value="0" oninput="updateAll()"></div>
         </div>
 
-        <!-- 展開抽屜 1：基本攻擊力勾選 -->
+        <!-- 展開抽屜 1：基本&加攻勾選 (三欄排版，前5項預設勾選，甜蜜與甜蜜2互斥) -->
         <div class="sub-drawer" id="drawer_basic">
             <div class="drawer-title">
-                <span>📌 基本攻擊力項目（點擊勾選）</span>
+                <span>📌 基本&加攻項目（點擊勾選）</span>
                 <span style="color:#888; font-weight:normal; cursor:pointer;" onclick="toggleDrawer('basic')">收合 ✕</span>
             </div>
             <div class="basic-grid">
@@ -102,8 +104,10 @@
                 <label class="basic-item"><span>精通 +10</span><input type="checkbox" id="chk_b_mastery" checked onchange="updateAll()"></label>
                 <label class="basic-item"><span>念力 +5</span><input type="checkbox" id="chk_b_conc" checked onchange="updateAll()"></label>
                 <label class="basic-item"><span>激勵 +8</span><input type="checkbox" id="chk_b_inspire" checked onchange="updateAll()"></label>
-                <label class="basic-item"><span>雪花 +20</span><input type="checkbox" id="chk_b_snow" onchange="updateAll()"></label>
-                <label class="basic-item"><span>甜蜜 +20</span><input type="checkbox" id="chk_b_sweet" onchange="updateAll()"></label>
+                <label class="basic-item"><span>雪花 +20</span><input type="checkbox" id="chk_b_snow" checked onchange="updateAll()"></label>
+                <label class="basic-item"><span>粉雪 +5</span><input type="checkbox" id="chk_b_pinksnow" onchange="updateAll()"></label>
+                <label class="basic-item"><span>甜蜜 +20</span><input type="checkbox" id="chk_b_sweet" onchange="handleSweetChange('sweet')"></label>
+                <label class="basic-item"><span>甜蜜2 +5</span><input type="checkbox" id="chk_b_sweet2" onchange="handleSweetChange('sweet2')"></label>
             </div>
         </div>
 
@@ -197,6 +201,17 @@
         }
     }
 
+    function handleSweetChange(source) {
+        const sweetEl = document.getElementById('chk_b_sweet');
+        const sweet2El = document.getElementById('chk_b_sweet2');
+        if (source === 'sweet' && sweetEl.checked) {
+            sweet2El.checked = false;
+        } else if (source === 'sweet2' && sweet2El.checked) {
+            sweetEl.checked = false;
+        }
+        updateAll();
+    }
+
     function migrateLegacyLogs() {
         if (localStorage.getItem(MIGRATED_FLAG) === 'true') return;
 
@@ -284,7 +299,9 @@
         if (document.getElementById('chk_b_conc').checked) sum += 5;
         if (document.getElementById('chk_b_inspire').checked) sum += 8;
         if (document.getElementById('chk_b_snow').checked) sum += 20;
+        if (document.getElementById('chk_b_pinksnow').checked) sum += 5;
         if (document.getElementById('chk_b_sweet').checked) sum += 20;
+        if (document.getElementById('chk_b_sweet2').checked) sum += 5;
         document.getElementById('btn_basic').innerText = sum;
         return sum;
     }
@@ -358,7 +375,7 @@
 
     function autoSave() {
         const numFields = ['lv','dex_base','dex_equip','str_base','str_equip','skill_mw','att_weapon','att_glove','att_act','acc_medal','acc_ear','acc_face','acc_eye','acc_pend','acc_bless','exp_pct','exp_eff','map_name','note_area'];
-        const chkFields = ['chk_echo','chk_b_arrow','chk_b_mastery','chk_b_conc','chk_b_inspire','chk_b_snow','chk_b_sweet'];
+        const chkFields = ['chk_echo','chk_b_arrow','chk_b_mastery','chk_b_conc','chk_b_inspire','chk_b_snow','chk_b_pinksnow','chk_b_sweet','chk_b_sweet2'];
         
         const data = { rawEquipDEX, rawEquipSTR };
         numFields.forEach(f => {
@@ -384,6 +401,10 @@
                     else el.value = (k === 'exp_eff' && saved[k] === '800') ? '825' : saved[k];
                 }
             });
+            // 確保互斥狀態一致
+            if (document.getElementById('chk_b_sweet').checked && document.getElementById('chk_b_sweet2').checked) {
+                document.getElementById('chk_b_sweet2').checked = false;
+            }
         }
     }
 
