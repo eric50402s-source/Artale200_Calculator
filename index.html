@@ -102,7 +102,7 @@
                 <label class="basic-item"><span>精通 +10</span><input type="checkbox" id="chk_b_mastery" checked onchange="updateAll()"></label>
                 <label class="basic-item"><span>念力 +5</span><input type="checkbox" id="chk_b_conc" checked onchange="updateAll()"></label>
                 <label class="basic-item"><span>激勵 +8</span><input type="checkbox" id="chk_b_inspire" checked onchange="updateAll()"></label>
-                <label class="basic-item"><span>雪花 +10</span><input type="checkbox" id="chk_b_snow" onchange="updateAll()"></label>
+                <label class="basic-item"><span>雪花 +20</span><input type="checkbox" id="chk_b_snow" onchange="updateAll()"></label>
                 <label class="basic-item"><span>甜蜜 +20</span><input type="checkbox" id="chk_b_sweet" onchange="updateAll()"></label>
             </div>
         </div>
@@ -132,7 +132,7 @@
     <div class="card">
         <div class="grid-3">
             <div class="field"><label>等級 %</label><input type="number" id="exp_pct" value="35.1" step="0.01" oninput="updateAll()"></div>
-            <div class="field"><label>效率 (W/10min)</label><input type="number" id="exp_eff" value="800" oninput="updateAll()"></div>
+            <div class="field"><label>效率 (W/10min)</label><input type="number" id="exp_eff" value="825" oninput="updateAll()"></div>
             <div class="field"><label>地圖</label><input type="text" id="map_name" value="烏魯莊園2" placeholder="請填寫地圖" oninput="autoSave()"></div>
         </div>
 
@@ -283,7 +283,7 @@
         if (document.getElementById('chk_b_mastery').checked) sum += 10;
         if (document.getElementById('chk_b_conc').checked) sum += 5;
         if (document.getElementById('chk_b_inspire').checked) sum += 8;
-        if (document.getElementById('chk_b_snow').checked) sum += 10;
+        if (document.getElementById('chk_b_snow').checked) sum += 20;
         if (document.getElementById('chk_b_sweet').checked) sum += 20;
         document.getElementById('btn_basic').innerText = sum;
         return sum;
@@ -381,7 +381,7 @@
                 const el = document.getElementById(k);
                 if(el && saved[k] !== undefined) {
                     if (el.type === 'checkbox') el.checked = saved[k];
-                    else el.value = saved[k];
+                    else el.value = (k === 'exp_eff' && saved[k] === '800') ? '825' : saved[k];
                 }
             });
         }
