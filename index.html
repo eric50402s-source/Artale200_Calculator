@@ -11,13 +11,29 @@
         h3 { color: var(--accent); font-size: 16px; margin: 15px 0 8px 5px; }
         .card { background: var(--card-bg); padding: 12px; border-radius: 12px; margin-bottom: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
         .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
-        .grid-att { display: grid; grid-template-columns: 0.8fr 0.8fr 1fr 1fr 1fr 1fr 1fr; gap: 4px; margin-bottom: 8px; align-items: center; }
-        .field { display: flex; flex-direction: column; align-items: center; }
+        /* 第一格固定寬度，後面5格平均分配寬度 */
+        .grid-att { display: grid; grid-template-columns: 42px repeat(5, 1fr); gap: 5px; margin-bottom: 8px; align-items: center; }
+        .field { display: flex; flex-direction: column; align-items: center; min-width: 0; }
         label { font-size: 10px; color: #aaa; margin-bottom: 3px; font-weight: bold; white-space: nowrap; text-align: center; width: 100%; }
-        input, select { background: var(--input-bg); border: 1px solid #333; color: #fff; padding: 8px 4px; border-radius: 6px; font-size: 13px; width: 100%; box-sizing: border-box; outline: none; text-align: center; text-align-last: center; }
+        input, select { background: var(--input-bg); border: 1px solid #333; color: #fff; padding: 8px 2px; border-radius: 6px; font-size: 13px; width: 100%; box-sizing: border-box; outline: none; text-align: center; text-align-last: center; height: 35px; }
         input:disabled { opacity: 0.3; background: #1a1a1a; }
-        .chk-field { display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--input-bg); border: 1px solid #333; border-radius: 6px; height: 35px; width: 100%; }
+        .chk-field { display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--input-bg); border: 1px solid #333; border-radius: 6px; height: 35px; width: 100%; box-sizing: border-box; }
         .chk-field input { width: 18px; height: 18px; cursor: pointer; margin: 0; }
+        /* 可點擊展開的彙總按鈕格 */
+        .summary-btn { background: #262b33; border: 1px solid #3b4b63; color: var(--accent); border-radius: 6px; height: 35px; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: bold; cursor: pointer; user-select: none; position: relative; transition: all 0.15s; }
+        .summary-btn.active { border-color: var(--accent); background: #332e1e; }
+        .summary-btn::after { content: '▾'; font-size: 9px; margin-left: 2px; color: #888; }
+        .summary-btn.active::after { content: '▴'; color: var(--accent); }
+        /* 展開抽屜面板 */
+        .sub-drawer { display: none; background: #181818; border: 1px solid #383838; border-radius: 8px; padding: 10px; margin-bottom: 8px; animation: fadeIn 0.15s ease-out; }
+        .sub-drawer.open { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+        .drawer-title { font-size: 11px; color: var(--accent); font-weight: bold; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .basic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .basic-item { display: flex; align-items: center; justify-content: space-between; background: var(--input-bg); border: 1px solid #3a3a3a; border-radius: 6px; padding: 7px 10px; font-size: 12px; color: #eee; cursor: pointer; user-select: none; }
+        .basic-item input { width: 16px; height: 16px; margin: 0; cursor: pointer; }
+        .acc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+        .acc-grid input { height: 32px; font-size: 12px; }
         .range-box { background: #000; border: 1px solid #333; padding: 12px; border-radius: 8px; text-align: center; margin: 8px 0; }
         .range-val { color: var(--accent); font-size: 24px; font-weight: bold; }
         .stat-result-box { background: #181818; border: 1px solid #333; border-radius: 8px; padding: 10px; margin-top: 8px; }
@@ -68,15 +84,43 @@
             <div class="field"><label>STR(配點)</label><input type="number" id="str_base" value="47" oninput="handleStatInput('str')"></div>
             <div class="field"><label>STR(裝備)</label><input type="number" id="str_equip" value="78" oninput="handleStatInput('str')"></div>
         </div>
-        <!-- Row 3: 攻擊與 Buff -->
+        <!-- Row 3: 迴響 + 5格均分攻擊欄位 -->
         <div class="grid-att">
             <div class="field"><label>迴響</label><div class="chk-field"><input type="checkbox" id="chk_echo" checked onchange="updateAll()"></div></div>
-            <div class="field"><label>念力</label><div class="chk-field"><input type="checkbox" id="chk_conc" checked onchange="updateAll()"></div></div>
             <div class="field"><label>武器</label><input type="number" id="att_weapon" value="125" oninput="updateAll()"></div>
             <div class="field"><label>手套</label><input type="number" id="att_glove" value="12" oninput="updateAll()"></div>
-            <div class="field"><label>矢+精</label><input type="number" id="att_arrow" value="12" oninput="updateAll()"></div>
-            <div class="field"><label>其它</label><input type="number" id="att_other" value="1" oninput="updateAll()"></div>
+            <div class="field"><label>基本</label><div class="summary-btn" id="btn_basic" onclick="toggleDrawer('basic')">25</div></div>
+            <div class="field"><label>裝飾</label><div class="summary-btn" id="btn_acc" onclick="toggleDrawer('acc')">0</div></div>
             <div class="field"><label>活動</label><input type="number" id="att_act" value="0" oninput="updateAll()"></div>
+        </div>
+
+        <!-- 展開抽屜 1：基本攻擊力勾選 (預設全勾 = 25) -->
+        <div class="sub-drawer" id="drawer_basic">
+            <div class="drawer-title">
+                <span>📌 基本攻擊力項目（點擊勾選）</span>
+                <span style="color:#888; font-weight:normal; cursor:pointer;" onclick="toggleDrawer('basic')">收合 ✕</span>
+            </div>
+            <div class="basic-grid">
+                <label class="basic-item"><span>矢 +2</span><input type="checkbox" id="chk_b_arrow" checked onchange="updateAll()"></label>
+                <label class="basic-item"><span>精通 +10</span><input type="checkbox" id="chk_b_mastery" checked onchange="updateAll()"></label>
+                <label class="basic-item"><span>念力 +5</span><input type="checkbox" id="chk_b_conc" checked onchange="updateAll()"></label>
+                <label class="basic-item"><span>激勵 +8</span><input type="checkbox" id="chk_b_inspire" checked onchange="updateAll()"></label>
+            </div>
+        </div>
+
+        <!-- 展開抽屜 2：裝飾裝備攻擊力填寫 -->
+        <div class="sub-drawer" id="drawer_acc">
+            <div class="drawer-title">
+                <span>💍 裝飾裝備攻擊力（自動加總）</span>
+                <span style="color:#888; font-weight:normal; cursor:pointer;" onclick="toggleDrawer('acc')">收合 ✕</span>
+            </div>
+            <div class="acc-grid">
+                <div class="field"><label>勳章</label><input type="number" id="acc_medal" value="0" oninput="updateAll()"></div>
+                <div class="field"><label>耳環</label><input type="number" id="acc_ear" value="0" oninput="updateAll()"></div>
+                <div class="field"><label>臉飾</label><input type="number" id="acc_face" value="0" oninput="updateAll()"></div>
+                <div class="field"><label>眼飾</label><input type="number" id="acc_eye" value="0" oninput="updateAll()"></div>
+                <div class="field"><label>項鍊</label><input type="number" id="acc_pend" value="0" oninput="updateAll()"></div>
+            </div>
         </div>
 
         <div class="range-box">
@@ -108,12 +152,13 @@
 </div>
 
 <script>
-    const WK_KEY = 'artale_rush_200_wk_v12';
-    const LG_KEY = 'artale_rush_200_lg_v12';
+    // 永久固定資料庫名稱，更新程式碼不會影響既有紀錄
+    const WK_KEY = 'artale_rush_200_wk_final';
+    const LG_KEY = 'artale_rush_200_logs_final';
+    const MIGRATED_FLAG = 'artale_rush_200_migrated_v1';
 
     const mwPct = [0, 0.01, 0.01, 0.02, 0.02, 0.03, 0.03, 0.04, 0.04, 0.05, 0.05, 0.06, 0.06, 0.07, 0.07, 0.08, 0.08, 0.09, 0.09, 0.1, 0.1, 0.11, 0.11, 0.12, 0.12, 0.13, 0.13, 0.14, 0.14, 0.15, 0.15];
     
-    // 獨立記錄原始裸裝點數（不含任何楓祝加成）
     let rawEquipDEX = 149; 
     let rawEquipSTR = 78;  
     let pendingDeleteIndex = null;
@@ -132,7 +177,64 @@
         return isNaN(v) ? defaultVal : v;
     }
 
+    function toggleDrawer(type) {
+        const basicDrawer = document.getElementById('drawer_basic');
+        const accDrawer = document.getElementById('drawer_acc');
+        const btnBasic = document.getElementById('btn_basic');
+        const btnAcc = document.getElementById('btn_acc');
+
+        if (type === 'basic') {
+            const isOpen = basicDrawer.classList.contains('open');
+            basicDrawer.classList.toggle('open', !isOpen);
+            btnBasic.classList.toggle('active', !isOpen);
+            accDrawer.classList.remove('open');
+            btnAcc.classList.remove('active');
+        } else if (type === 'acc') {
+            const isOpen = accDrawer.classList.contains('open');
+            accDrawer.classList.toggle('open', !isOpen);
+            btnAcc.classList.toggle('active', !isOpen);
+            basicDrawer.classList.remove('open');
+            btnBasic.classList.remove('active');
+        }
+    }
+
+    function migrateLegacyLogs() {
+        if (localStorage.getItem(MIGRATED_FLAG) === 'true') return;
+
+        const legacyKeys = [
+            'artale_rush_200_lg',
+            'artale_rush_200_lg_v1', 'artale_rush_200_lg_v2', 'artale_rush_200_lg_v3',
+            'artale_rush_200_lg_v4', 'artale_rush_200_lg_v5', 'artale_rush_200_lg_v6',
+            'artale_rush_200_lg_v7', 'artale_rush_200_lg_v8', 'artale_rush_200_lg_v9',
+            'artale_rush_200_lg_v10', 'artale_rush_200_lg_v11', 'artale_rush_200_lg_v12'
+        ];
+
+        let combined = JSON.parse(localStorage.getItem(LG_KEY)) || [];
+        const seen = new Set(combined.map(item => `${item.time}_${item.lv}_${item.pct}_${item.range}`));
+
+        for (let i = legacyKeys.length - 1; i >= 0; i--) {
+            try {
+                const oldList = JSON.parse(localStorage.getItem(legacyKeys[i]));
+                if (Array.isArray(oldList)) {
+                    oldList.forEach(item => {
+                        const sig = `${item.time}_${item.lv}_${item.pct}_${item.range}`;
+                        if (!seen.has(sig)) {
+                            seen.add(sig);
+                            combined.push(item);
+                        }
+                    });
+                }
+            } catch (e) {}
+        }
+
+        if (combined.length > 0) {
+            localStorage.setItem(LG_KEY, JSON.stringify(combined));
+        }
+        localStorage.setItem(MIGRATED_FLAG, 'true');
+    }
+
     function init() {
+        migrateLegacyLogs();
         loadWk();
         handleMWChange();
         updateAll();
@@ -142,7 +244,6 @@
     function handleStatInput(type) {
         const mwLevel = parseInt(safeVal('skill_mw', 0));
         
-        // 楓祝關閉時，使用者修改裝備欄會即時更新純淨裸裝基準值
         if (mwLevel === 0) {
             const dexIn = document.getElementById('dex_equip').value;
             const strIn = document.getElementById('str_equip').value;
@@ -165,13 +266,11 @@
             strEquipInput.disabled = true;
             const dexBase = safeVal('dex_base', 0);
             const strBase = safeVal('str_base', 0);
-            // 動態依據配點算楓祝加成
             dexEquipInput.value = rawEquipDEX + Math.floor(dexBase * pct);
             strEquipInput.value = rawEquipSTR + Math.floor(strBase * pct);
         } else {
             dexEquipInput.disabled = false;
             strEquipInput.disabled = false;
-            // 楓祝切回 0 時，精確還原成裸裝原始點數
             dexEquipInput.value = rawEquipDEX;
             strEquipInput.value = rawEquipSTR;
         }
@@ -179,17 +278,31 @@
         updateAll();
     }
 
+    function getBasicAtt() {
+        let sum = 0;
+        if (document.getElementById('chk_b_arrow').checked) sum += 2;
+        if (document.getElementById('chk_b_mastery').checked) sum += 10;
+        if (document.getElementById('chk_b_conc').checked) sum += 5;
+        if (document.getElementById('chk_b_inspire').checked) sum += 8;
+        document.getElementById('btn_basic').innerText = sum;
+        return sum;
+    }
+
+    function getAccAtt() {
+        const sum = safeVal('acc_medal', 0) + safeVal('acc_ear', 0) + safeVal('acc_face', 0) + safeVal('acc_eye', 0) + safeVal('acc_pend', 0);
+        document.getElementById('btn_acc').innerText = sum;
+        return sum;
+    }
+
     function calculate() {
         const dexT = safeVal('dex_base', 0) + safeVal('dex_equip', 0);
         const strT = safeVal('str_base', 0) + safeVal('str_equip', 0);
 
-        // 總基礎攻擊力 (含念力 26AD)
-        let totalAtt = safeVal('att_weapon', 0) + safeVal('att_glove', 0) + safeVal('att_arrow', 0) + safeVal('att_other', 0) + safeVal('att_act', 0);
-        if (document.getElementById('chk_conc').checked) {
-            totalAtt += 26;
-        }
+        const basicAtt = getBasicAtt();
+        const accAtt = getAccAtt();
 
-        // 迴響乘幅 (1.04) 直接套入攻擊力係數計算，最後才取無條件捨去 (Floor)
+        let totalAtt = safeVal('att_weapon', 0) + safeVal('att_glove', 0) + basicAtt + accAtt + safeVal('att_act', 0);
+
         const effectiveAtt = document.getElementById('chk_echo').checked ? (totalAtt * 1.04) : totalAtt;
         const attFactor = effectiveAtt / 100;
 
@@ -243,14 +356,18 @@
     }
 
     function autoSave() {
-        const fields = ['lv','dex_base','dex_equip','str_base','str_equip','skill_mw','att_weapon','att_glove','att_arrow','att_other','att_act','exp_pct','exp_eff','map_name','note_area'];
+        const numFields = ['lv','dex_base','dex_equip','str_base','str_equip','skill_mw','att_weapon','att_glove','att_act','acc_medal','acc_ear','acc_face','acc_eye','acc_pend','exp_pct','exp_eff','map_name','note_area'];
+        const chkFields = ['chk_echo','chk_b_arrow','chk_b_mastery','chk_b_conc','chk_b_inspire'];
+        
         const data = { rawEquipDEX, rawEquipSTR };
-        fields.forEach(f => {
+        numFields.forEach(f => {
             const el = document.getElementById(f);
             if(el) data[f] = el.value;
         });
-        data.chk_echo = document.getElementById('chk_echo').checked;
-        data.chk_conc = document.getElementById('chk_conc').checked;
+        chkFields.forEach(f => {
+            const el = document.getElementById(f);
+            if(el) data[f] = el.checked;
+        });
         localStorage.setItem(WK_KEY, JSON.stringify(data));
     }
 
