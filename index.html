@@ -87,7 +87,7 @@
             <div class="field"><label>武器</label><input type="number" id="att_weapon" value="125" oninput="updateAll()"></div>
             <div class="field"><label>手套</label><input type="number" id="att_glove" value="12" oninput="updateAll()"></div>
             <div class="field"><label>基本</label><div class="summary-btn" id="btn_basic" onclick="toggleDrawer('basic')">25</div></div>
-            <div class="field"><label>裝備祝福</label><div class="summary-btn" id="btn_acc" onclick="toggleDrawer('acc')">8</div></div>
+            <div class="field"><label>裝備祝福</label><div class="summary-btn" id="btn_acc" onclick="toggleDrawer('acc')">9</div></div>
             <div class="field"><label>活動</label><input type="number" id="att_act" value="0" oninput="updateAll()"></div>
         </div>
 
@@ -107,14 +107,14 @@
             </div>
         </div>
 
-        <!-- 展開抽屜 2：裝備祝福攻擊力填寫 (6格平均分配寬度) -->
+        <!-- 展開抽屜 2：裝備祝福攻擊力填寫 (6格平均分配寬度，勳章預設1AD) -->
         <div class="sub-drawer" id="drawer_acc">
             <div class="drawer-title">
                 <span>💍 裝備祝福攻擊力（自動加總）</span>
                 <span style="color:#888; font-weight:normal; cursor:pointer;" onclick="toggleDrawer('acc')">收合 ✕</span>
             </div>
             <div class="acc-grid">
-                <div class="field"><label>勳章</label><input type="number" id="acc_medal" value="0" oninput="updateAll()"></div>
+                <div class="field"><label>勳章</label><input type="number" id="acc_medal" value="1" oninput="updateAll()"></div>
                 <div class="field"><label>耳環</label><input type="number" id="acc_ear" value="1" oninput="updateAll()"></div>
                 <div class="field"><label>臉飾</label><input type="number" id="acc_face" value="0" oninput="updateAll()"></div>
                 <div class="field"><label>眼飾</label><input type="number" id="acc_eye" value="1" oninput="updateAll()"></div>
