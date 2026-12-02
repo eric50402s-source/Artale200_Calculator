@@ -25,14 +25,15 @@
         .summary-btn::after { content: '▾'; font-size: 9px; margin-left: 2px; color: #888; }
         .summary-btn.active::after { content: '▴'; color: var(--accent); }
         /* 展開抽屜面板 */
-        .sub-drawer { display: none; background: #181818; border: 1px solid #383838; border-radius: 8px; padding: 10px; margin-bottom: 8px; animation: fadeIn 0.15s ease-out; }
+        .sub-drawer { display: none; background: #181818; border: 1px solid #383838; border-radius: 8px; padding: 10px; margin-bottom: 8px; box-sizing: border-box; overflow: hidden; animation: fadeIn 0.15s ease-out; }
         .sub-drawer.open { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
         .drawer-title { font-size: 11px; color: var(--accent); font-weight: bold; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-        .basic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-        .basic-item { display: flex; align-items: center; justify-content: space-between; background: var(--input-bg); border: 1px solid #3a3a3a; border-radius: 6px; padding: 7px 10px; font-size: 12px; color: #eee; cursor: pointer; user-select: none; }
-        .basic-item input { width: 16px; height: 16px; margin: 0; cursor: pointer; }
-        .acc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+        /* 修正兩欄平均分配與盒模型，避免溢出重疊 */
+        .basic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; box-sizing: border-box; }
+        .basic-item { display: flex; align-items: center; justify-content: space-between; background: var(--input-bg); border: 1px solid #3a3a3a; border-radius: 6px; padding: 8px 10px; margin: 0; width: 100%; min-width: 0; box-sizing: border-box; font-size: 12px; color: #eee; text-align: left; cursor: pointer; user-select: none; }
+        .basic-item input { width: 16px; height: 16px; margin: 0; flex-shrink: 0; cursor: pointer; }
+        .acc-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; width: 100%; box-sizing: border-box; }
         .acc-grid input { height: 32px; font-size: 12px; }
         .range-box { background: #000; border: 1px solid #333; padding: 12px; border-radius: 8px; text-align: center; margin: 8px 0; }
         .range-val { color: var(--accent); font-size: 24px; font-weight: bold; }
@@ -101,7 +102,7 @@
                 <span style="color:#888; font-weight:normal; cursor:pointer;" onclick="toggleDrawer('basic')">收合 ✕</span>
             </div>
             <div class="basic-grid">
-                <label class="basic-item"><span>矢 +2</span><input type="checkbox" id="chk_b_arrow" checked onchange="updateAll()"></label>
+                <label class="basic-item"><span>弓矢 +2</span><input type="checkbox" id="chk_b_arrow" checked onchange="updateAll()"></label>
                 <label class="basic-item"><span>精通 +10</span><input type="checkbox" id="chk_b_mastery" checked onchange="updateAll()"></label>
                 <label class="basic-item"><span>念力 +5</span><input type="checkbox" id="chk_b_conc" checked onchange="updateAll()"></label>
                 <label class="basic-item"><span>激勵 +8</span><input type="checkbox" id="chk_b_inspire" checked onchange="updateAll()"></label>
